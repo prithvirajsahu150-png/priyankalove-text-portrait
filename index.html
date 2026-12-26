@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>LOVE TEXT PORTRAIT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">
+        <span class="title">LOVE TEXT PORTRAIT</span>
+        <span id="modeLabel" class="mode-label">PORTRAIT</span>
+      </div>
+
+      <div class="controls">
+        <label class="control-button" for="photoInput">
+          LOAD PHOTO
+          <input id="photoInput" type="file" accept="image/*">
+        </label>
+
+        <label class="slider-control" for="densityInput">
+          <span>DETAIL</span>
+          <input id="densityInput" type="range" min="1" max="5" step="1" value="3">
+        </label>
+
+        <label class="slider-control" for="contrastInput">
+          <span>CONTRAST</span>
+          <input id="contrastInput" type="range" min="60" max="220" step="5" value="130">
+        </label>
+
+        <label class="slider-control" for="glowInput">
+          <span>GLOW</span>
+          <input id="glowInput" type="range" min="0" max="100" step="5" value="40">
+        </label>
+      </div>
+    </header>
+
+    <main id="stage" class="stage" aria-label="Interactive text portrait canvas">
+      <canvas id="portraitCanvas"></canvas>
+      <div id="statusText" class="status-text" aria-live="polite"></div>
+    </main>
+
+    <footer class="action-bar" aria-label="Portrait controls">
+      <button id="scatterButton" class="action-button" type="button">
+        SCATTER [SPACE]
+      </button>
+      <button id="loveButton" class="action-button" type="button">
+        LOVE U [ENTER]
+      </button>
+      <button id="resetViewButton" class="action-button" type="button">
+        RESET ZOOM [R]
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
