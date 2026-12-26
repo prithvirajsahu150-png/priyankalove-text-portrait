@@ -1,4 +1,6 @@
-# LOVE TEXT PORTRAIT
+# priyankalove-text-portrait
+
+**LOVE TEXT PORTRAIT** — Interactive `"I LOVE YOU"` Text Portrait Website.
 
 An interactive, full-colour typographic portrait built entirely from repeated `"I LOVE YOU"` text particles on a pure black background using plain HTML, CSS, and JavaScript.
 
