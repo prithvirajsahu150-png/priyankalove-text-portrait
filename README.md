@@ -13,7 +13,7 @@ No build step, framework, or external dependencies are required.
 ```text
 love-text-portrait/
 ├── assets/
-│   ├── portrait.png    # Bundled reference image (never displayed directly)
+│   ├── priyanka.jpg    # Bundled reference image (never displayed directly)
 │   └── README.txt
 ├── index.html
 ├── style.css
@@ -25,8 +25,8 @@ love-text-portrait/
 
 ## Features & Controls
 
-- **Opening animation:** Sequential letter-by-letter typing of `"I LOVE YOU"` directly at each character's final portrait position and size.
-- **True RGB colours:** Samples colours from the hidden offscreen reference image (`./assets/portrait.png` or any uploaded photo).
+- **Opening animation & message:** Sequential letter-by-letter typing of `"I LOVE YOU Priyanka"` directly at each character's final portrait position and size, paired with `"Made with love, Priyanka ❤️"`.
+- **True RGB colours:** Samples colours from the hidden offscreen reference image (`./assets/priyanka.jpg` or any uploaded photo).
 - **Desktop controls:**
   - `SPACE`: Slow-motion scatter → press again to smoothly reconstruct the portrait
   - `ENTER`: Rearrange all particles into **`LOVE U`**
@@ -56,7 +56,7 @@ Then open `http://localhost:8000` in your browser.
 
 ## Deploy to Netlify
 
-Because this is a pure static site with relative paths (`style.css`, `script.js`, `./assets/portrait.png`), no build command is needed.
+Because this is a pure static site with relative paths (`style.css`, `script.js`, `./assets/priyanka.jpg`), no build command is needed.
 
 ### Option A: Drag & Drop (Fastest)
 1. Go to [app.netlify.com](https://app.netlify.com) and sign in.
@@ -76,7 +76,7 @@ Because this is a pure static site with relative paths (`style.css`, `script.js`
 
 ## Replacing the Default Portrait
 
-- Replace `assets/portrait.png` with another photo keeping the exact filename `portrait.png`, **or**
+- Replace `assets/priyanka.jpg` with another photo keeping the exact filename `priyanka.jpg`, **or**
 - Use the **LOAD PHOTO** button in the browser to preview any image locally without uploading it to a server.
 
 > **Privacy note:** Any photo placed in `assets/` is downloaded by visitors' browsers to compute the text particles. If this portrait is meant to stay private, consider enabling Netlify site password protection or using a private unlisted link.

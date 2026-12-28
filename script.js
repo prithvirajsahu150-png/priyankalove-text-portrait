@@ -13,6 +13,7 @@ const PHRASE = "I LOVE YOU Priyanka";
 const PHRASE_LEN = PHRASE.length;
 const PHRASE_CHARS = PHRASE.split("");
 const MORPH_TEXT = "LOVE U";
+const OPENING_MESSAGE = "Made with love, Priyanka ❤️";
 
 const FONT_FAMILY = 'ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace';
 
@@ -44,6 +45,7 @@ const scatterButton = document.getElementById("scatterButton");
 const loveButton = document.getElementById("loveButton");
 const resetViewButton = document.getElementById("resetViewButton");
 const modeLabel = document.getElementById("modeLabel");
+const openingMessage = document.getElementById("openingMessage");
 const statusText = document.getElementById("statusText");
 
 // Exactly 4 persistent offscreen canvases reused forever (zero DOM/GPU leaks):
@@ -168,6 +170,7 @@ let dragStartY = 0;
 let cameraStartX = 0;
 let cameraStartY = 0;
 let zoomSettledTimer = null;
+let openingMessageTimer = null;
 let statusTimer = null;
 let sliderTimer = null;
 let resizeTimer = null;
@@ -609,7 +612,7 @@ function sampleAndPackParticles(analysis, box, metrics) {
       const avgB = Math.round(sumB / visibleCount);
       const colorCss = getRgbString(avgR, avgG, avgB, ATLAS_COLOR_STEP);
 
-  const maxColors = isLowRamDevice() ? 256 : 512;
+      const maxColors = isLowRamDevice() ? 256 : 512;
       let rowIdx = colorToRow.get(colorCss);
       if (rowIdx === undefined) {
         if (uniqueColors.length < maxColors) {
@@ -973,6 +976,26 @@ function preparePortraitCacheCanvas() {
   portraitCacheCtx.textAlign = "left";
 }
 
+function showOpeningMessage() {
+  if (!openingMessage) return;
+  window.clearTimeout(openingMessageTimer);
+  openingMessage.textContent = OPENING_MESSAGE;
+  openingMessage.classList.remove("is-visible");
+  void openingMessage.offsetWidth;
+  openingMessage.classList.add("is-visible");
+  // Stay visible gracefully during the typing reveal, then fade out softly.
+  openingMessageTimer = window.setTimeout(() => {
+    hideOpeningMessage();
+  }, Math.round((TYPING_DURATION_SEC + 1.4) * 1000));
+}
+
+function hideOpeningMessage() {
+  if (!openingMessage) return;
+  window.clearTimeout(openingMessageTimer);
+  openingMessageTimer = null;
+  openingMessage.classList.remove("is-visible");
+}
+
 // Pure sequential letter-by-letter typing opening animation:
 // - Starts from a completely black screen
 // - Writes every "I LOVE YOU" character one by one directly at its exact final position & size
@@ -1002,6 +1025,7 @@ function startOpeningAnimation() {
   isOpening = true;
   isAnimating = true;
   transitionElapsed = 0;
+  showOpeningMessage();
   updateUI();
   requestRender();
 }
@@ -1043,6 +1067,7 @@ function typeNextCharacters(charsToAdd) {
 
 function finishOpeningImmediately() {
   if (!isOpening) return;
+  hideOpeningMessage();
   typeNextCharacters(totalVisibleChars - typedCharsCount + 10);
   buildBloomFromPortraitCache();
   cacheValid = true;
@@ -1144,6 +1169,7 @@ function rebuildSceneAsync(keepMode = false) {
       isAnimating = false;
     } else if (mode !== "portrait") {
       isOpening = false;
+      hideOpeningMessage();
       applyModeInstantTargets(mode);
     }
 
@@ -1587,7 +1613,7 @@ ctx.fillRect(0, 0, stageWidth, stageHeight);
 updateUI();
 statusText.textContent = "Loading…";
 
-const DEFAULT_PORTRAIT_URL = "./assets/portrait.png";
+const DEFAULT_PORTRAIT_URL = "./assets/priyanka.jpg";
 
 // Load the bundled relative portrait asset directly (works on Netlify and any static web server
 // without relying on server directory listings).
